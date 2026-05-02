@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentAI - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center">
+
+    <div class="login-wrapper">
+        <div class="brand-panel">
+            <div class="brand-logo">🚀</div>
+            <h1 class="brand-title">Join StudentAI</h1>
+            <p class="brand-sub">Start your smart study journey today. AI-powered tools to help you score better.</p>
+            <div class="feature-list">
+                <div class="feature-item">🎯 Personalized predictions</div>
+                <div class="feature-item">💡 Instant doubt solving</div>
+                <div class="feature-item">📅 Study planner</div>
+                <div class="feature-item">📈 Track your progress</div>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-sub">Fill in your details to get started</p>
+
+            <div id="msgBox" class="msg-box hidden"></div>
+
+            <form action="../../backend/register" method="POST" class="login-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Your full name" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Min 6 characters" required minlength="6">
+                </div>
+                <button type="submit" class="btn-login">Create Account →</button>
+            </form>
+
+            <p class="switch-link">
+                Already registered? <a href="login.html">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="../js/register.js"></script>
+</body>
+</html>

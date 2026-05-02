@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentAI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">🎓</span>
+            <span class="logo-text">StudentAI</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="overview">
+                <span class="nav-icon">🏠</span>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-page="doubt">
+                <span class="nav-icon">🤖</span>
+                <span>AI Doubt Solver</span>
+            </a>
+            <a href="#" class="nav-item" data-page="predict">
+                <span class="nav-icon">📊</span>
+                <span>Performance</span>
+            </a>
+            <a href="#" class="nav-item" data-page="notes">
+                <span class="nav-icon">📝</span>
+                <span>My Notes</span>
+            </a>
+            <a href="#" class="nav-item" data-page="todos">
+                <span class="nav-icon">✅</span>
+                <span>Tasks</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../../backend/logout" class="logout-btn">
+                <span>🚪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div>
+                <h1 class="page-heading" id="pageHeading">Overview</h1>
+                <p class="page-sub" id="pageSub">Welcome back! Let's study smart today.</p>
+            </div>
+            <div class="user-badge" id="userBadge">👤 Student</div>
+        </header>
+
+        <!-- ===== OVERVIEW PAGE ===== -->
+        <section id="page-overview" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <div class="stat-icon">📝</div>
+                    <div>
+                        <div class="stat-num" id="totalNotes">0</div>
+                        <div class="stat-label">Total Notes</div>
+                    </div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon">✅</div>
+                    <div>
+                        <div class="stat-num" id="pendingTasks">0</div>
+                        <div class="stat-label">Pending Tasks</div>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">🎯</div>
+                    <div>
+                        <div class="stat-num" id="completedTasks">0</div>
+                        <div class="stat-label">Completed Tasks</div>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon">📊</div>
+                    <div>
+                        <div class="stat-num" id="studySessions">0</div>
+                        <div class="stat-label">Study Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <div class="card">
+                    <h3 class="card-title">🤖 Quick Ask AI</h3>
+                    <div class="quick-ask">
+                        <input type="text" id="quickQuestion" placeholder="Ask anything — maths, science, history...">
+                        <button onclick="quickAsk()">Ask →</button>
+                    </div>
+                    <div id="quickAnswer" class="quick-answer hidden"></div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">📅 Quick Add Task</h3>
+                    <div class="quick-todo">
+                        <input type="text" id="quickTask" placeholder="Task likhо...">
+                        <input type="text" id="quickSubject" placeholder="Subject">
+                        <button onclick="quickAddTask()">Add ✓</button>
+                    </div>
+                    <div id="quickTodoMsg" class="quick-msg hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DOUBT SOLVER PAGE ===== -->
+        <section id="page-doubt" class="page">
+            <div class="doubt-container">
+                <div class="doubt-header">
+                    <h2>🤖 AI Doubt Solver</h2>
+                    <p>Powered by Google Gemini — ask any academic question</p>
+                </div>
+
+                <div class="chat-box" id="chatBox">
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">🎓</div>
+                        <p>Namaste! Main tumhara AI academic assistant hun.</p>
+                        <p>Koi bhi question pucho — maths, science, history, coding — sab!</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <select id="doubtSubject" class="subject-select">
+                        <option value="">Select Subject</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="History">History</option>
+                        <option value="English">English</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="chat-input-row">
+                        <textarea id="doubtQuestion" placeholder="Apna question yahan likho..." rows="2"></textarea>
+                        <button onclick="askDoubt()" id="askBtn" class="ask-btn">
+                            <span>Ask</span>
+                            <span>🚀</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PERFORMANCE PAGE ===== -->
+        <section id="page-predict" class="page">
+            <div class="predict-grid">
+                <div class="card">
+                    <h3 class="card-title">📊 Add Study Session</h3>
+                    <div class="session-form">
+                        <div class="form-row">
+                            <div class="form-grp">
+                                <label>Subject</label>
+                                <select id="sessSubject">
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-grp">
+                                <label>Hours Studied</label>
+                                <input type="number" id="sessHours" placeholder="e.g. 3.5" step="0.5" min="0.5" max="12">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-grp">
+                                <label>Score (out of 100)</label>
+                                <input type="number" id="sessScore" placeholder="e.g. 78" min="0" max="100">
+                            </div>
+                            <div class="form-grp">
+                                <label>Date</label>
+                                <input type="date" id="sessDate">
+                            </div>
+                        </div>
+                        <button onclick="addSession()" class="btn-primary">Save Session</button>
+                        <div id="sessionMsg" class="quick-msg hidden"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🔮 ML Score Predictor</h3>
+                    <p class="card-desc">Uses Linear Regression trained on your study data</p>
+                    <div class="predict-form">
+                        <div class="form-grp">
+                            <label>If I study for... (hours)</label>
+                            <input type="number" id="predictHours" placeholder="e.g. 5" step="0.5" min="0.5" max="12" value="4">
+                        </div>
+                        <button onclick="predictScore()" class="btn-primary">Predict My Score</button>
+                    </div>
+                    <div id="predictResult" class="predict-result hidden">
+                        <div class="predict-score-box">
+                            <div class="predict-label">Predicted Score</div>
+                            <div class="predict-score-val" id="predictedScore">--</div>
+                            <div class="predict-out">out of 100</div>
+                        </div>
+                        <div class="predict-details">
+                            <div class="detail-row">
+                                <span>Model Accuracy (R²)</span>
+                                <span id="r2Val">--</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Training Data Points</span>
+                                <span id="dataPoints">--</span>
+                            </div>
+                        </div>
+                        <div class="predict-suggestion" id="predictSuggestion"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NOTES PAGE ===== -->
+        <section id="page-notes" class="page">
+            <div class="notes-layout">
+                <div class="card add-note-card">
+                    <h3 class="card-title">📝 Add New Note</h3>
+                    <div class="note-form">
+                        <input type="text" id="noteTitle" placeholder="Note title...">
+                        <div class="form-row">
+                            <select id="noteSubject">
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="History">History</option>
+                                <option value="English">English</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <textarea id="noteContent" placeholder="Note content yahan likho..." rows="5"></textarea>
+                        <button onclick="addNote()" class="btn-primary">Save Note 📝</button>
+                        <div id="noteMsg" class="quick-msg hidden"></div>
+                    </div>
+                </div>
+
+                <div class="notes-list-section">
+                    <h3 class="card-title">📚 My Notes</h3>
+                    <div class="notes-grid" id="notesGrid">
+                        <div class="empty-state">Loading notes...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TODOS PAGE ===== -->
+        <section id="page-todos" class="page">
+            <div class="todos-layout">
+                <div class="card add-todo-card">
+                    <h3 class="card-title">✅ Add New Task</h3>
+                    <div class="todo-form">
+                        <input type="text" id="todoTask" placeholder="Task description...">
+                        <div class="form-row">
+                            <select id="todoSubject">
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="History">History</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <input type="date" id="todoDue">
+                        </div>
+                        <button onclick="addTodo()" class="btn-primary">Add Task ✓</button>
+                        <div id="todoMsg" class="quick-msg hidden"></div>
+                    </div>
+                </div>
+
+                <div class="todos-list-section">
+                    <div class="tabs">
+                        <button class="tab active" onclick="filterTodos('all', this)">All</button>
+                        <button class="tab" onclick="filterTodos('pending', this)">Pending</button>
+                        <button class="tab" onclick="filterTodos('done', this)">Completed</button>
+                    </div>
+                    <div class="todos-list" id="todosList">
+                        <div class="empty-state">Loading tasks...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

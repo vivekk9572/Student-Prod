@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentAI - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center">
+
+    <div class="login-wrapper">
+        <!-- Left panel - branding -->
+        <div class="brand-panel">
+            <div class="brand-logo">🎓</div>
+            <h1 class="brand-title">StudentAI</h1>
+            <p class="brand-sub">Your personal AI-powered academic assistant</p>
+            <div class="feature-list">
+                <div class="feature-item">🤖 AI Doubt Solver</div>
+                <div class="feature-item">📊 Performance Predictor</div>
+                <div class="feature-item">📝 Smart Notes</div>
+                <div class="feature-item">✅ Task Manager</div>
+            </div>
+        </div>
+
+        <!-- Right panel - form -->
+        <div class="form-panel">
+            <h2 class="form-title">Welcome Back</h2>
+            <p class="form-sub">Login to continue your learning journey</p>
+
+            <div id="msgBox" class="msg-box hidden"></div>
+
+            <form action="../../backend/login" method="POST" class="login-form">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-login">Login →</button>
+            </form>
+
+            <p class="switch-link">
+                New here? <a href="register.html">Create account</a>
+            </p>
+
+            <div class="demo-hint">
+                <span>Demo: demo@student.com / demo123</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
